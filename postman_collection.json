@@ -1,0 +1,324 @@
+{
+  "info": {
+    "name": "Books Crawler API",
+    "description": "Production-grade API for books.toscrape.com web crawler",
+    "version": "1.0.0",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "key",
+        "value": "X-API-Key",
+        "type": "string"
+      },
+      {
+        "key": "value",
+        "value": "test-api-key-123",
+        "type": "string"
+      },
+      {
+        "key": "in",
+        "value": "header",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/health",
+          "host": ["{{base_url}}"],
+          "path": ["health"]
+        },
+        "description": "Check API health status (no authentication required)"
+      }
+    },
+    {
+      "name": "Get All Books",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/books?page=1&limit=20",
+          "host": ["{{base_url}}"],
+          "path": ["books"],
+          "query": [
+            {
+              "key": "page",
+              "value": "1",
+              "description": "Page number"
+            },
+            {
+              "key": "limit",
+              "value": "20",
+              "description": "Items per page"
+            },
+            {
+              "key": "category",
+              "value": "Fiction",
+              "description": "Filter by category",
+              "disabled": true
+            },
+            {
+              "key": "min_price",
+              "value": "10",
+              "description": "Minimum price",
+              "disabled": true
+            },
+            {
+              "key": "max_price",
+              "value": "50",
+              "description": "Maximum price",
+              "disabled": true
+            },
+            {
+              "key": "rating",
+              "value": "4",
+              "description": "Filter by rating",
+              "disabled": true
+            },
+            {
+              "key": "sort_by",
+              "value": "price_incl_tax",
+              "description": "Sort field",
+              "disabled": true
+            },
+            {
+              "key": "sort_order",
+              "value": "desc",
+              "description": "Sort order",
+              "disabled": true
+            }
+          ]
+        },
+        "description": "Get paginated list of books with optional filters"
+      }
+    },
+    {
+      "name": "Get Books - Filtered by Category",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/books?category=Fiction&page=1&limit=10",
+          "host": ["{{base_url}}"],
+          "path": ["books"],
+          "query": [
+            {
+              "key": "category",
+              "value": "Fiction"
+            },
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "limit",
+              "value": "10"
+            }
+          ]
+        },
+        "description": "Get books filtered by category"
+      }
+    },
+    {
+      "name": "Get Books - Price Range",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/books?min_price=10&max_price=30&sort_by=price_incl_tax&sort_order=asc",
+          "host": ["{{base_url}}"],
+          "path": ["books"],
+          "query": [
+            {
+              "key": "min_price",
+              "value": "10"
+            },
+            {
+              "key": "max_price",
+              "value": "30"
+            },
+            {
+              "key": "sort_by",
+              "value": "price_incl_tax"
+            },
+            {
+              "key": "sort_order",
+              "value": "asc"
+            }
+          ]
+        },
+        "description": "Get books within price range, sorted by price"
+      }
+    },
+    {
+      "name": "Get Books - By Rating",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/books?rating=5&sort_by=num_reviews&sort_order=desc",
+          "host": ["{{base_url}}"],
+          "path": ["books"],
+          "query": [
+            {
+              "key": "rating",
+              "value": "5"
+            },
+            {
+              "key": "sort_by",
+              "value": "num_reviews"
+            },
+            {
+              "key": "sort_order",
+              "value": "desc"
+            }
+          ]
+        },
+        "description": "Get 5-star books sorted by number of reviews"
+      }
+    },
+    {
+      "name": "Get Book by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/books/{{book_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["books", "{{book_id}}"]
+        },
+        "description": "Get detailed information about a specific book"
+      }
+    },
+    {
+      "name": "Get All Changes",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/changes?page=1&limit=50",
+          "host": ["{{base_url}}"],
+          "path": ["changes"],
+          "query": [
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "limit",
+              "value": "50"
+            }
+          ]
+        },
+        "description": "Get recent changes to books"
+      }
+    },
+    {
+      "name": "Get Changes - Price Changes Only",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/changes?change_type=price_change&page=1&limit=20",
+          "host": ["{{base_url}}"],
+          "path": ["changes"],
+          "query": [
+            {
+              "key": "change_type",
+              "value": "price_change"
+            },
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "limit",
+              "value": "20"
+            }
+          ]
+        },
+        "description": "Get only price changes"
+      }
+    },
+    {
+      "name": "Get Changes - For Specific Book",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/changes?book_id={{book_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["changes"],
+          "query": [
+            {
+              "key": "book_id",
+              "value": "{{book_id}}"
+            }
+          ]
+        },
+        "description": "Get all changes for a specific book"
+      }
+    },
+    {
+      "name": "Get Statistics",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/stats",
+          "host": ["{{base_url}}"],
+          "path": ["stats"]
+        },
+        "description": "Get crawler statistics"
+      }
+    },
+    {
+      "name": "Trigger Manual Crawl",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/admin/trigger-crawl",
+          "host": ["{{base_url}}"],
+          "path": ["admin", "trigger-crawl"]
+        },
+        "description": "Manually trigger a crawl job (Admin only)"
+      }
+    },
+    {
+      "name": "Get Scheduler Status",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/admin/scheduler-status",
+          "host": ["{{base_url}}"],
+          "path": ["admin", "scheduler-status"]
+        },
+        "description": "Get current scheduler status (Admin only)"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "type": "string"
+    },
+    {
+      "key": "book_id",
+      "value": "507f1f77bcf86cd799439011",
+      "type": "string",
+      "description": "Sample book ID (replace with actual ID)"
+    }
+  ]
+}
+
